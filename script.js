@@ -720,6 +720,26 @@ function calculateWater(e) {
     const growthStage = document.getElementById('growthStage').value;
     const soilMoisture = parseFloat(document.getElementById('soilMoisture').value);
     
+    
+    // Validation
+    let errors = [];
+    if (!cropType) {
+        errors.push("Please select a crop type");
+    }
+    if (!landArea || landArea < 0.1 || landArea > 1000) {
+        errors.push("Land area must be between 0.1 and 1000 acres");
+    }
+    if (!growthStage) {
+        errors.push("Please select a growth stage");
+    }
+    if (soilMoisture === '' || soilMoisture < 0 || soilMoisture > 100) {
+        errors.push("Soil moisture must be between 0 and 100%");
+    }
+    
+    if (errors.length > 0) {
+        alert(errors.join('\n'));
+        return;
+    }
     // Base water requirements (liters/day/acre)
     const baseWater = {
         "rice": 25000,
